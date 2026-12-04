@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-stack="core">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07120d">
+<title>MCP server — Autheo Stack</title>
+<meta name="description" content="The Autheo MCP server: 44 read-only tools and 5 resources for DevHub, Marketplace, chain reads and agent trust inspection.">
+<link rel="canonical" href="https://autheo-stack.shadw.app/mcp">
+<meta property="og:title" content="MCP server — Autheo Stack">
+<meta property="og:description" content="The Autheo MCP server: 44 read-only tools and 5 resources for DevHub, Marketplace, chain reads and agent trust inspection.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://autheo-stack.shadw.app/mcp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="index.html" aria-label="Autheo Stack home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#c3fa70"/><path d="M13 43h13l9-22h13M35 21l11 22h6" fill="none" stroke="#0a1a10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="35" cy="21" r="4.500" fill="#0a1a10"/><circle cx="46" cy="43" r="4.500" fill="#0a1a10"/></svg><span>AUTHEO <small>/ STACK</small></span></a>
+<nav class="nav" aria-label="Main"><a class="" href="index.html">Home</a><a class="nav-core" href="core.html" aria-current="page">Core stack</a><a class="nav-foundation" href="foundation.html">Foundation</a><a class="" href="roadmap.html">Roadmap</a><a class="" href="boundaries.html">What is real</a></nav></div><div class="subnav"><div class="wrap" role="navigation" aria-label="Core stack pages"><span class="sn-label">Core stack</span><a href="core.html">Overview</a><a href="devhub.html">Layer 0 · DevHub</a><a href="marketplace.html">Marketplace</a><a href="layer1.html">Layer 1</a><a href="mcp.html" aria-current="page">MCP server</a></div></div></header>
+<main id="main">
+<div class="wrap head"><div class="crumb"><a href="index.html">Home</a> / <a href="core.html">Core stack</a> / <span>MCP server</span></div><div class="eyebrow"><i></i>03 · INTERFACE</div><h1>Tools for agents. Read-only.</h1><p class="lede">A Model Context Protocol surface for querying DevHub, Marketplace, chain data and trust summaries: 44 tools and 5 resources. Tool access does not grant custody authority or enable a purchase.</p><div class="status-row"><span class="pill ok">Public repo</span><span class="pill warn">Read-only prototype</span><span class="pill ">Not connected to a live service</span></div><div class="btns"><a class="btn primary" href="https://github.com/autheo-os/autheo-MCP" rel="noopener">autheo-os/autheo-MCP</a></div></div><section><div class="wrap"><div class="sh"><div><span class="kicker">AT A GLANCE</span><h2>What it is.</h2></div></div><dl class="facts"><div><dt>Repository</dt><dd><a href="https://github.com/autheo-os/autheo-MCP">autheo-os/autheo-MCP</a></dd></div><div><dt>Surface</dt><dd>44 tools / 5 resources</dd></div><div><dt>Mode</dt><dd>Read-only</dd></div><div><dt>Website</dt><dd><a href="https://github.com/autheo-os/autheo-mcp-site">autheo-mcp-site</a> (catalog, workflows, setup)</dd></div><div><dt>Checked</dt><dd>2026-12-03</dd></div></dl></div></section><section class="alt"><div class="wrap"><div class="sh"><div><span class="kicker">AGENT TRUST</span><h2>Inspect an agent,<br><span>never act as one.</span></h2></div><p>Five optional read-only tools and the autheo://agent-trust resource verify a short-lived signed summary using an operator-pinned key.</p></div><div class="two"><ul class="ticks"><li><strong>Verifies,</strong> does not issue: no mandate issuance, approval override or payment.</li><li><strong>No keys:</strong> no private key or wallet custody lives in the server.</li><li><strong>Operator-pinned:</strong> the signing key is pinned by the operator.</li></ul><div class="callout ok">The sibling <a href="agents.html">Agent environment</a> owns identity, policy, simulated budgets and receipts. MCP only reads its public summary.</div></div></div></section><section><div class="wrap"><div class="sh"><div><span class="kicker">BOUNDARIES</span><h2>What is not claimed.</h2></div></div><div class="callout">The product website does not host the MCP server, request credentials or execute Autheo operations. The server is configured as a prototype and is not automatically connected to a live service.</div></div></section><div class="wrap pager"><a href="layer1.html"><small>Previous</small><b>← Layer 1</b></a></div></main>
+<footer><div class="wrap">
+<div class="foot">
+<div><a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#c3fa70"/><path d="M13 43h13l9-22h13M35 21l11 22h6" fill="none" stroke="#0a1a10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="35" cy="21" r="4.500" fill="#0a1a10"/><circle cx="46" cy="43" r="4.500" fill="#0a1a10"/></svg><span>AUTHEO <small>/ STACK</small></span></a>
+<p style="margin-top:18px;max-width:38ch">A public architecture map of the Autheo core stack and the Autheo Foundation projects around it. Statuses checked 2026-12-03.</p>
+<p><a href="https://github.com/autheo-os/autheo-stack">Source on GitHub</a> · <a href="boundaries.html">What is real</a> · <a href="roadmap.html">Roadmap</a></p></div>
+<div><p class="fh">Core stack</p><ul><li><a href="core.html">Overview</a></li><li><a href="devhub.html">Layer 0 · DevHub</a></li><li><a href="marketplace.html">Marketplace</a></li><li><a href="layer1.html">Layer 1</a></li><li><a href="mcp.html">MCP server</a></li></ul></div>
+<div><p class="fh">Autheo Foundation</p><ul><li><a href="foundation.html">Overview</a></li><li><a href="debook.html">debook</a></li><li><a href="trust-it.html">trust-it</a></li><li><a href="assettrack.html">AssetTrack</a></li><li><a href="associated.html">Associated</a></li><li><a href="agents.html">Agent environment</a></li><li><a href="rwa.html">RWA stack</a></li></ul></div>
+</div>
+<p class="fine">This site describes architecture and prototypes. Nothing on it is a live service, an offer of securities, or financial, legal or investment advice. No login, tracking scripts, forms or external fonts.</p>
+</div></footer>
+</body>
+</html>
