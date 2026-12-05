@@ -330,7 +330,7 @@ core_body += sec("03 / A WORKLOAD", "What moves through<br><span>the core stack?
           ("Verify", "Validated proof digests can be anchored on Layer 1. Documents and telemetry stay off-chain.", True),
           ("Settle", "Settlement follows valid proofs under an approved contract. Planned; the public site cannot do it.")]))
 core_body += sec("04 / DOCUMENTATION", "Read the developer docs.", "The Autheo developer documentation is a static site with local search.",
-    f'<div class="grid g2">{card("docs","PUBLIC SITE","Autheo developer documentation","Platform map, API reference and the hosting and verification guide. Plain HTML, no framework.","https://autheo-os.github.io/autheo-dev-docs/","Open the docs")}'
+    f'<div class="grid g2">{card("docs","PUBLIC SITE","Autheo developer documentation","Platform map, API reference and the hosting and verification guide. Plain HTML, no framework.","https://autheo-dev-docs.shadw.app/","Open the docs")}'
     f'{card("devhub","FOUNDATION","Projects built on the core","debook, trust-it, AssetTrack and the associated projects use the core stack, mostly Layer 1.","foundation.html","See the Foundation")}</div>')
 page("core.html", "Core stack — Autheo Stack",
      "The Autheo core stack: Layer 0 DevHub, Marketplace, Layer 1 and the MCP server, each with a distinct role and an honest status.",
