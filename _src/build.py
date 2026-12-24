@@ -11,6 +11,7 @@ SITE = ROOT.parent / "site"
 BASE = "https://autheo-stack.shadw.app/"
 REPO = "https://github.com/autheo-os/autheo-stack"
 ASOF = "2026-12-03"
+NEW = "2026-12-24"  # debook, Close Desk, Layer 1 and Theo ID were checked again on this date
 
 # ---------------------------------------------------------------- icons
 def ico(name):
@@ -20,6 +21,8 @@ def ico(name):
         "l1": '<path d="M9.5 14.5 14.5 9.5"/><rect x="3" y="12" width="9" height="6" rx="3"/><rect x="12" y="6" width="9" height="6" rx="3"/>',
         "mcp": '<path d="M8 4c-3 0-3 2-3 4v2c0 1-1 2-2 2 1 0 2 1 2 2v2c0 2 0 4 3 4M16 4c3 0 3 2 3 4v2c0 1 1 2 2 2-1 0-2 1-2 2v2c0 2 0 4-3 4"/>',
         "debook": '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>',
+        "close": '<path d="M5 3h10l4 4v14H5z"/><path d="M8.500 12l2 2 4-4M8.500 18h7"/>',
+        "id": '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M17 12v4M20.500 12v3"/>',
         "trust": '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.500 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
         "asset": '<circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="19" cy="14" r="2.2"/><circle cx="12" cy="19" r="2.2"/><path d="m6.8 10.8 3.4-3.4M14 7.200l3.400 5M17.400 15.800 14 17.600M10 18l-3.500-4"/>',
         "agent": '<circle cx="12" cy="8" r="3.500"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6M16 3l2 2-2 2"/>',
@@ -42,11 +45,13 @@ CORE = [
     ("devhub.html", "Layer 0 · DevHub"),
     ("marketplace.html", "Marketplace"),
     ("layer1.html", "Layer 1"),
+    ("theo-id.html", "Theo ID"),
     ("mcp.html", "MCP server"),
+    ("debook.html", "debook"),
+    ("close-desk.html", "Close Desk"),
 ]
 FOUND = [
     ("foundation.html", "Overview"),
-    ("debook.html", "debook"),
     ("trust-it.html", "trust-it"),
     ("assettrack.html", "AssetTrack"),
     ("associated.html", "Associated"),
@@ -107,7 +112,7 @@ def footer_html():
 <footer><div class="wrap">
 <div class="foot">
 <div><a class="brand" href="index.html">{BRAND}<span>AUTHEO <small>/ STACK</small></span></a>
-<p style="margin-top:18px;max-width:38ch">A public architecture map of the Autheo core stack and the Autheo Foundation projects around it. Statuses checked {ASOF}.</p>
+<p style="margin-top:18px;max-width:38ch">A public architecture map of the Autheo core stack and the Autheo Foundation projects around it. Statuses checked {ASOF}; debook, Close Desk, Layer 1 and Theo ID {NEW}.</p>
 <p><a href="{REPO}">Source on GitHub</a> · <a href="boundaries.html">What is real</a> · <a href="roadmap.html">Roadmap</a></p></div>
 <div><p class="fh">Core stack</p><ul>{core}</ul></div>
 <div><p class="fh">Autheo Foundation</p><ul>{fnd}</ul></div>
@@ -190,27 +195,35 @@ def hero_desktop():
     W, H = 1200, 480
     out = [f'<svg class="fig fig-d" viewBox="0 0 {W} {H}" role="group" aria-labelledby="fd-t fd-d" xmlns="http://www.w3.org/2000/svg">',
            '<title id="fd-t">The Autheo core stack and the Autheo Foundation</title>',
-           '<desc id="fd-d">On the left, the core stack: Layer 0 DevHub at the base, Marketplace, Layer 1 and the MCP server above. On the right, the Autheo Foundation ring: Autheo Transportation (debook, trust-it, AssetTrack) and associated projects (agent environment, RWA stack, chain security bot). Dashed lines show intended links, not live integrations: Foundation projects anchoring proofs on Layer 1 and the MCP server reading agent trust summaries. Every mark is a link to its page.</desc>']
+           '<desc id="fd-d">On the left, the core stack: Layer 0 DevHub at the base, then Marketplace, Layer 1 with Theo ID beside it, the MCP server, and two business applications on top, debook and Close Desk. On the right, the Autheo Foundation ring: Autheo Transportation (trust-it, AssetTrack) and associated projects (agent environment, RWA stack, chain security bot). Dashed lines show intended links, not live integrations: Foundation projects anchoring proofs on Layer 1 and the MCP server reading agent trust summaries. Every mark is a link to its page.</desc>']
     out.append('<a href="core.html"><text class="k lab-c" x="24" y="28" fill="#c3fa70">CORE STACK · WHAT AUTHEO BUILDS</text></a>')
-    slabs = [("03 · INTERFACE", "MCP server", "Agent-facing read-only tools", "mcp.html", False),
-             ("02 · PROOF RAIL", "Layer 1", "Verification and settlement · integration vision", "layer1.html", False),
-             ("01b · PROVIDER SUPPLY", "Marketplace", "Provider offers and terms · not the scheduler", "marketplace.html", False),
-             ("01 · BASE LAYER", "Layer 0 · DevHub", "Hosting, deployments and workload placement", "devhub.html", True)]
-    y = 46
-    for k, t, s, href, base in slabs:
-        cls = "slab-r slab-base" if base else "slab-r"
-        kk, tt, ss = ("kb", "tb", "sb") if base else ("k", "t", "s")
-        out.append(f'<a href="{href}" aria-label="{t}: {s}"><rect class="{cls}" x="24" y="{y}" width="548" height="84" rx="14"/>'
-                   f'<text class="{kk}" x="48" y="{y+27}">{k}</text><text class="{tt}" x="48" y="{y+54}">{t}</text>'
-                   f'<text class="{ss}" x="48" y="{y+73}">{s}</text></a>')
-        y += 96
+    # rows top to bottom; a row is one full slab or two halves
+    rows = [[("04 · BUSINESS APP", "debook", "Book a slot once", "debook.html"),
+             ("04 · BUSINESS APP", "Close Desk", "Reconcile a raise before closing", "close-desk.html")],
+            [("03 · INTERFACE", "MCP server", "Agent-facing read-only tools", "mcp.html")],
+            [("02 · PROOF RAIL", "Layer 1", "Verification and settlement", "layer1.html"),
+             ("02b · IDENTITY", "Theo ID", "Who signed, and was the key valid", "theo-id.html")],
+            [("01b · PROVIDER SUPPLY", "Marketplace", "Provider offers and terms · not the scheduler", "marketplace.html")],
+            [("01 · BASE LAYER", "Layer 0 · DevHub", "Hosting, deployments and workload placement", "devhub.html")]]
+    y = 42
+    for row in rows:
+        w = 548 if len(row) == 1 else 268
+        for i, (k, t, sub, href) in enumerate(row):
+            base = href == "devhub.html"
+            x = 24 + i * 280
+            cls = "slab-r slab-base" if base else "slab-r"
+            kk, tt, ss = ("kb", "tb", "sb") if base else ("k", "t", "s")
+            out.append(f'<a href="{href}" aria-label="{t}: {sub}"><rect class="{cls}" x="{x}" y="{y}" width="{w}" height="78" rx="14"/>'
+                       f'<text class="{kk}" x="{x+20}" y="{y+24}">{k}</text><text class="{tt}" x="{x+20}" y="{y+49}">{t}</text>'
+                       f'<text class="{ss}" x="{x+20}" y="{y+67}">{sub}</text></a>')
+        y += 86
     cx, cy, R = 905, 240, 165
     out.append(f'<circle class="ring" cx="{cx}" cy="{cy}" r="{R}"/>')
     # connectors
-    out.append('<path class="link" d="M572 184 C 650 184 670 226 742 236"/>')
-    out.append('<path class="link link2" d="M572 88 C 660 88 740 90 806 104"/>')
-    out.append('<text class="lab" x="580" y="170" fill="#ffb454">INTENDED ANCHOR</text>')
-    out.append('<text class="lab lab-c" x="580" y="76" style="fill:#75dba8">INTENDED: TRUST SUMMARIES</text>')
+    out.append('<path class="link" d="M572 253 C 640 253 670 245 742 240"/>')
+    out.append('<path class="link link2" d="M572 167 C 650 160 720 330 779 346"/>')
+    out.append('<text class="lab" x="584" y="274" fill="#ffb454">PROOF ANCHORS</text>')
+    out.append('<text class="lab lab-c" x="584" y="152" style="fill:#75dba8">TRUST SUMMARIES</text>')
     out.append(f'<a href="foundation.html" aria-label="Autheo Foundation overview"><circle class="hub" cx="{cx}" cy="{cy}" r="56"/>'
                f'<text class="core-t" x="{cx}" y="{cy-3}" text-anchor="middle">AUTHEO</text><text class="core-t" x="{cx}" y="{cy+13}" text-anchor="middle">FOUNDATION</text></a>')
     out.append(f'<text class="lab" x="{cx}" y="166" text-anchor="middle">TRANSPORTATION ↑</text>')
@@ -218,9 +231,8 @@ def hero_desktop():
 
     def pos(deg):
         return cx + R * math.cos(math.radians(deg)), cy + R * math.sin(math.radians(deg))
-    big = [(215, "debook", "debook.html", "Book a time slot with an on-chain ownership proof"),
-           (270, "trust-it", "trust-it.html", "Mark goods and trace their history, verified on-chain"),
-           (325, "AssetTrack", "assettrack.html", "Shipment custody handoffs and delivery receipts")]
+    big = [(232, "trust-it", "trust-it.html", "Mark goods and trace their history, verified on-chain"),
+           (308, "AssetTrack", "assettrack.html", "Shipment custody handoffs and delivery receipts")]
     for deg, name, href, label in big:
         x, y2 = pos(deg)
         out.append(f'<a href="{href}" aria-label="{name}: {label}"><circle class="node" cx="{x:.0f}" cy="{y2:.0f}" r="45"/>'
@@ -239,31 +251,35 @@ def hero_desktop():
 def hero_mobile():
     out = ['<svg class="fig fig-m" viewBox="0 0 360 600" role="group" aria-labelledby="fm-t" xmlns="http://www.w3.org/2000/svg">',
            '<title id="fm-t">The Autheo core stack and the Autheo Foundation</title>',
-           '<a href="core.html"><text class="k lab-c" x="12" y="22" fill="#c3fa70">CORE STACK · WHAT AUTHEO BUILDS</text></a>']
-    slabs = [("03 · INTERFACE", "MCP server", "Agent-facing read-only tools", "mcp.html", False),
-             ("02 · PROOF RAIL", "Layer 1", "Verification and settlement", "layer1.html", False),
-             ("01b · PROVIDER SUPPLY", "Marketplace", "Provider offers and terms", "marketplace.html", False),
-             ("01 · BASE LAYER", "Layer 0 · DevHub", "Hosting and workload placement", "devhub.html", True)]
-    y = 34
-    for k, t, s, href, base in slabs:
-        cls = "slab-r slab-base" if base else "slab-r"
-        kk, tt, ss = ("kb", "tb", "sb") if base else ("k", "t", "s")
-        out.append(f'<a href="{href}" aria-label="{t}: {s}"><rect class="{cls}" x="12" y="{y}" width="336" height="58" rx="12"/>'
-                   f'<text class="{kk}" x="28" y="{y+19}" style="font-size:11px">{k}</text>'
-                   f'<text class="{tt}" x="28" y="{y+39}" style="font-size:18px">{t}</text>'
-                   f'<text class="{ss}" x="28" y="{y+53}" style="font-size:12.5px">{s}</text></a>')
-        y += 66
+           '<a href="core.html"><text class="k lab-c" style="letter-spacing:.06em;font-size:13px" x="12" y="22" fill="#c3fa70">CORE STACK · WHAT AUTHEO BUILDS</text></a>']
+    rows = [[("debook", "Book a slot once", "debook.html"), ("Close Desk", "Reconcile a raise", "close-desk.html")],
+            [("MCP server", "Agent-facing read-only tools", "mcp.html")],
+            [("Layer 1", "Proof and settlement", "layer1.html"), ("Theo ID", "Whose key signed", "theo-id.html")],
+            [("Marketplace", "Provider offers and terms", "marketplace.html")],
+            [("Layer 0 · DevHub", "Hosting and workload placement", "devhub.html")]]
+    y = 32
+    for row in rows:
+        w = 336 if len(row) == 1 else 164
+        for i, (t, sub, href) in enumerate(row):
+            base = href == "devhub.html"
+            x = 12 + i * 172
+            cls = "slab-r slab-base" if base else "slab-r"
+            tt, ss = ("tb", "sb") if base else ("t", "s")
+            out.append(f'<a href="{href}" aria-label="{t}: {sub}"><rect class="{cls}" x="{x}" y="{y}" width="{w}" height="48" rx="12"/>'
+                       f'<text class="{tt}" x="{x+14}" y="{y+22}" style="font-size:17px">{t}</text>'
+                       f'<text class="{ss}" x="{x+14}" y="{y+39}" style="font-size:13.5px">{sub}</text></a>')
+        y += 54
     out.append('<path class="link" d="M180 298 L180 316"/>')
-    out.append('<a href="foundation.html"><text class="core-t" x="180" y="338" text-anchor="middle" style="font-size:11px">AUTHEO FOUNDATION · BUILT AROUND IT</text></a>')
-    out.append('<text class="lab" x="180" y="366" text-anchor="middle" style="font-size:11px">TRANSPORTATION</text>')
-    for x, name, href in [(64, "debook", "debook.html"), (180, "trust-it", "trust-it.html"), (296, "AssetTrack", "assettrack.html")]:
+    out.append('<a href="foundation.html"><text class="core-t" x="180" y="338" text-anchor="middle" style="letter-spacing:.06em;font-size:13px">AUTHEO FOUNDATION · BUILT AROUND IT</text></a>')
+    out.append('<text class="lab" x="180" y="366" text-anchor="middle" style="letter-spacing:.06em;font-size:13px">TRANSPORTATION</text>')
+    for x, name, href in [(110, "trust-it", "trust-it.html"), (250, "AssetTrack", "assettrack.html")]:
         out.append(f'<a href="{href}" aria-label="{name}"><circle class="node" cx="{x}" cy="414" r="40"/>'
                    f'<text class="nl" x="{x}" y="419" text-anchor="middle" style="font-size:13px">{name}</text></a>')
-    out.append('<text class="lab" x="180" y="480" text-anchor="middle" style="font-size:11px">ASSOCIATED</text>')
+    out.append('<text class="lab" x="180" y="480" text-anchor="middle" style="letter-spacing:.06em;font-size:13px">ASSOCIATED</text>')
     for x, name, href in [(64, "Agent env", "agents.html"), (180, "RWA stack", "rwa.html"), (296, "Security bot", "associated.html#chain-security")]:
         out.append(f'<a href="{href}" aria-label="{name}"><circle class="node sm" cx="{x}" cy="522" r="26"/>'
                    f'<text class="nl sm" x="{x}" y="568" text-anchor="middle" style="font-size:13px">{name}</text></a>')
-    out.append('<text class="lab" x="180" y="592" text-anchor="middle" style="font-size:11px;fill:#ffb454">INTENDED LINKS · ANCHORS ON LAYER 1</text>')
+    out.append('<text class="lab" x="180" y="592" text-anchor="middle" style="letter-spacing:.06em;font-size:13px;fill:#ffb454">INTENDED LINKS · ANCHORS ON LAYER 1</text>')
     out.append("</svg>")
     return "".join(out)
 
@@ -280,39 +296,42 @@ def page(slug, title, desc, stack, body, order=None):
 home = f'''<div class="wrap hero">
 <div class="eyebrow"><i></i>AUTHEO STACK <b>/</b> CORE <b>+</b> FOUNDATION</div>
 <h1>Two stacks. One public map.</h1>
-<p class="lede">The core stack is what Autheo builds. The Autheo Foundation is the ring of projects around it. Most pieces are prototypes or plans; each page says which.</p>
+<p class="lede">The core stack is what Autheo builds, from hosting to business apps. The Autheo Foundation is the ring of projects around it. Most pieces are prototypes or plans; each page says which.</p>
 <div class="fig-wrap">{hero_desktop()}{hero_mobile()}
 <div class="fig-cap"><span>Public architecture map · prototypes and plans, not live services</span><span>Solid = core · amber = Foundation · dashed = intended link</span></div></div>
 </div>
 <section><div class="wrap"><div class="split">
 <a class="stackcard core" href="core.html"><span class="tag">STACK 01 · CORE</span><h2>The Autheo core stack</h2>
-<p>What Autheo itself builds: a place to run workloads, a market for the capacity, a proof rail to verify against, and a tool surface for agents.</p>
-<ul><li>Layer 0 · DevHub</li><li>Marketplace</li><li>Layer 1</li><li>MCP server</li></ul><span class="go">Explore the core stack →</span></a>
+<p>What Autheo itself builds: a place to run workloads, a market for the capacity, a proof rail to verify against, an identity registry, a tool surface for agents, and two business applications on top.</p>
+<ul><li>Layer 0 · DevHub</li><li>Marketplace</li><li>Layer 1</li><li>Theo ID</li><li>MCP server</li><li>debook</li><li>Close Desk</li></ul><span class="go">Explore the core stack →</span></a>
 <a class="stackcard found" href="foundation.html"><span class="tag">STACK 02 · FOUNDATION</span><h2>The Autheo Foundation</h2>
-<p>Projects built around the core, led by Autheo Transportation: book the slot, mark the goods, prove the handoff. Associated projects extend it to agents, assets and chain security.</p>
-<ul><li>debook</li><li>trust-it</li><li>AssetTrack</li><li>Agent environment</li><li>RWA stack</li><li>Chain security bot</li></ul><span class="go">Explore the Foundation →</span></a>
+<p>Projects built around the core, led by Autheo Transportation: mark the goods, prove the handoff. Associated projects extend it to agents, assets and chain security.</p>
+<ul><li>trust-it</li><li>AssetTrack</li><li>Agent environment</li><li>RWA stack</li><li>Chain security bot</li></ul><span class="go">Explore the Foundation →</span></a>
 </div></div></section>
 <section class="alt"><div class="wrap"><div class="sh"><div><span class="kicker">THE SHARED IDEA</span><h2>Make the handoff inspectable.</h2></div>
 <p>Nobody trusts an order or an asset they did not watch being made. Both stacks answer with the same rule: every action carries provable authority, and proof comes before settlement.</p></div>
 <div class="grid g3">
 {card("devhub","CORE","Run it","DevHub is the hosting platform that places workloads (prototype); Marketplace is meant to bring the capacity and terms.", "devhub.html","Layer 0")}
 {card("l1","CORE","Prove it","Layer 1 is a separate rail: anchor validated digests, never raw documents.", "layer1.html","Layer 1")}
-{card("trust","FOUNDATION","Use it","Bookings, product cards and custody events are the first things planned to anchor proofs there.", "foundation.html","Foundation")}
+{card("trust","FOUNDATION","Use it","Product cards and custody events, with bookings from debook, are the first things planned to anchor proofs there.", "foundation.html","Foundation")}
 </div></div></section>
 <section><div class="wrap"><div class="callout"><strong>Read this first.</strong> This is a map of the direction, not a claim of completion. Each project page says what exists, in which repository, and what it does not claim. See <a href="boundaries.html">What is real</a>. Repositories sit under different GitHub owners (autheo-os, SolutionsAsService, ThothDivision); each page names its repo.</div></div></section>'''
 page("index.html", "Autheo Stack — core stack and Autheo Foundation",
-     "A public map of the Autheo core stack (Layer 0 DevHub, Marketplace, Layer 1, MCP) and the Autheo Foundation projects: debook, trust-it, AssetTrack and associated work.",
+     "A public map of the Autheo core stack (Layer 0 DevHub, Marketplace, Layer 1, Theo ID, MCP, debook, Close Desk) and the Autheo Foundation projects: trust-it, AssetTrack and associated work.",
      "home", home)
 
 # ----- core overview
 core_body = pagehead([("index.html", "Home"), (None, "Core stack")], "STACK 01 · CORE", "The platform Autheo itself builds.",
-    "Four pieces with distinct jobs: Layer 0 hosts and places workloads, Marketplace brings provider supply and terms, Layer 1 is the proof rail, and the MCP server gives agents read-only tools. They are not asserted to be automatically connected.",
+    "Seven pieces with distinct jobs. Layer 0 hosts and places workloads, Marketplace brings provider supply and terms, Layer 1 is the proof rail, Theo ID records whose keys signed what, and the MCP server gives agents read-only tools. debook and Close Desk are the business applications on top. They are not asserted to be automatically connected.",
     [("warn", "Mixed status: public repo, prototype, private repo, vision")], [("devhub.html", "Start with Layer 0", True), ("boundaries.html", "What is real", False)])
 core_body += sec("01 / SYSTEM MAP", "One platform.<br><span>Distinct roles.</span>",
     "Marketplace coordinates provider offers and terms for Layer 0; DevHub deploys and places workloads. Layer 1 is a separate proof rail, not every event is a payment.",
     '''<div class="slabs">
+<a class="slab" href="close-desk.html"><span class="tag">04 · BUSINESS APP</span><h3>Close Desk</h3><p>Reconciles an equity raise before closing, in the browser. It never moves money or issues units.</p></a>
+<a class="slab" href="debook.html"><span class="tag">04 · BUSINESS APP</span><h3>debook</h3><p>Books a time slot once, with proof of the booking planned on Layer 1.</p></a>
 <a class="slab" href="mcp.html"><span class="tag">03 · INTERFACE</span><h3>MCP server</h3><p>Agent-facing, read-only tools for DevHub, Marketplace, chain reads and trust summaries.</p></a>
 <a class="slab" href="layer1.html"><span class="tag">02 · PROOF RAIL</span><h3>Layer 1</h3><p>An intended chain for verification and token settlement. Separate from provider placement.</p></a>
+<a class="slab" href="theo-id.html"><span class="tag">02b · IDENTITY</span><h3>Theo ID</h3><p>A registry, designed as a Layer 1 module, of which post-quantum keys belong to an identity and when each was valid.</p></a>
 <a class="slab" href="marketplace.html"><span class="tag">01b · PROVIDER SUPPLY</span><h3>Marketplace</h3><p>Provider profiles, offers and terms. Coordinates supply; it is not the scheduler.</p></a>
 <div class="rail"><span>↑ tools · proof events</span><span>provider terms into L0 ↓</span></div>
 <a class="slab base" href="devhub.html"><span class="tag">01 · BASE LAYER</span><h3>Layer 0 · DevHub</h3><p>Hosting, deployments and workload placement on a distributed, local-first fabric. It is where applications run, not the ledger where custody is decided.</p></a>
@@ -323,6 +342,9 @@ core_body += sec("02 / THE PIECES", "Each piece,<br><span>its own page.</span>",
     + card("market", "PRIVATE REPO · PREVIEW", "Marketplace", "Compute offers and provider terms for L0 nodes. Verified bindings and preview listings are not asserted live.", "marketplace.html", "Read more")
     + card("l1", "INTEGRATION VISION", "Layer 1", "Anchor selected digests after validation; keep documents and telemetry off-chain.", "layer1.html", "Read more")
     + card("mcp", "PUBLIC REPO · READ-ONLY PROTOTYPE", "MCP server", "44 tools and 5 resources for agents to query the platform. No keys, no custody, no purchase.", "mcp.html", "Read more")
+    + card("id", "PRIVATE REPO · TEST NETWORKS", "Theo ID", "Who signed this, and was their key valid at that moment? Post-quantum signatures only.", "theo-id.html", "Read more")
+    + card("debook", "PUBLIC REPO · v0.2", "debook", "High-load booking service design with on-chain proofs of ownership. Go, PostgreSQL, Redis and Kafka.", "debook.html", "Read more")
+    + card("close", "PUBLIC REPO · FREE TIER", "Close Desk", "Compares subscriptions, funding and approved allocations before a deal closes, and explains every difference.", "close-desk.html", "Read more")
     + '</div>', alt=True)
 core_body += sec("03 / A WORKLOAD", "What moves through<br><span>the core stack?</span>", "One workload, four steps, each owned by a different piece.",
     pipe([("Source &amp; host", "Marketplace exposes provider offers and terms. DevHub keeps deployment and placement authority on Layer 0."),
@@ -331,9 +353,9 @@ core_body += sec("03 / A WORKLOAD", "What moves through<br><span>the core stack?
           ("Settle", "Settlement follows valid proofs under an approved contract. Planned; the public site cannot do it.")]))
 core_body += sec("04 / DOCUMENTATION", "Read the developer docs.", "The Autheo developer documentation is a static site with local search.",
     f'<div class="grid g2">{card("docs","PUBLIC SITE","Autheo developer documentation","Platform map, API reference and the hosting and verification guide. Plain HTML, no framework.","https://autheo-dev-docs.shadw.app/","Open the docs")}'
-    f'{card("devhub","FOUNDATION","Projects built on the core","debook, trust-it, AssetTrack and the associated projects use the core stack, mostly Layer 1.","foundation.html","See the Foundation")}</div>')
+    f'{card("devhub","FOUNDATION","Projects built on the core","trust-it, AssetTrack and the associated projects use the core stack, mostly Layer 1.","foundation.html","See the Foundation")}</div>')
 page("core.html", "Core stack — Autheo Stack",
-     "The Autheo core stack: Layer 0 DevHub, Marketplace, Layer 1 and the MCP server, each with a distinct role and an honest status.",
+     "The Autheo core stack: Layer 0 DevHub, Marketplace, Layer 1, Theo ID, the MCP server, debook and Close Desk, each with a distinct role and an honest status.",
      "core", core_body, CORE)
 
 # ----- devhub
@@ -372,14 +394,18 @@ l += sec("DESIGN RULES", "Three rules<br><span>for the rail.</span>", "",
     '<div class="grid g3">' + card("l1", "RULE 01", "Off-chain by default", "Keep documents and telemetry off-chain. Anchor digests and signer references only.")
     + card("trust", "RULE 02", "Validate, then anchor", "Nothing is anchored until its proof has been checked.")
     + card("rwa", "RULE 03", "Receipt is not payment", "Settlement needs verified signed proofs, an approved contract and controlled funds.") + "</div>")
-l += sec("WHO POINTS AT IT", "Who is<br><span>pointing at it?</span>", "Foundation projects are the first consumers. The testnet endpoint and chain id appear in trust-it's public configuration.",
-    table("Foundation projects and their Layer 1 touch-points", ["Project", "What it anchors or reads", "Status"], [
+l += sec("WHO POINTS AT IT", "Who is<br><span>pointing at it?</span>", "debook and the Foundation projects are the first consumers. The testnet endpoint and chain id appear in trust-it's public configuration.",
+    table("Projects and their Layer 1 touch-points", ["Project", "What it anchors or reads", "Status"], [
         ('<a href="debook.html">debook</a>', "A BookingProof contract records proof of booking ownership", "In the repository; see the debook page for current scope"),
         ('<a href="trust-it.html">trust-it</a>', "A TrustItRegistry contract (v2) takes Merkle-batched product versions, paid by the producer's wallet", "Wallet-signed; testnet configuration (chain id 21270)"),
         ('<a href="assettrack.html">AssetTrack</a>', "Optional anchor of a delivery digest; read-only ownership check on debook's contract", "Optional and off unless configured"),
-        ('<a href="rwa.html">RWA stack</a>', "Delivery-versus-payment settlement planned on Layer 1", "Plan; a walking skeleton on a local chain")]), alt=True)
+        ('<a href="rwa.html">RWA stack</a>', "Delivery-versus-payment settlement planned on Layer 1", "Plan; a walking skeleton on a local chain"),
+        ('<a href="theo-id.html">Theo ID</a>', "An identity registry built as a module of the chain", "Runs on local test networks only")]), alt=True)
+l += sec("POST-QUANTUM WORK", "Preparing the chain<br><span>for quantum computers.</span>", "Large quantum computers would break the elliptic-curve signatures most blockchains use today, so the chain is being moved to signature standards designed to resist them.",
+    '<div class="two"><ul class="ticks"><li><strong>Validators:</strong> a development version of the chain has run on test networks with ML-DSA-65 validator keys, a NIST standard (FIPS 204).</li><li><strong>Accounts:</strong> moving existing accounts to new keys is built and being tested.</li><li><strong>Bridges and other chains</strong> still use elliptic curves, because those chains do.</li></ul>'
+    f'<div class="callout"><strong>Test networks only.</strong> None of this is on the live network, the code is in a private repository, and it has not been audited. No date is given here. Checked {NEW}.</div></div>')
 l += sec("TOOLING", "Read it through MCP.", "", f'<p class="note">The <a href="mcp.html">MCP server</a> exposes chain reads. See also the <a href="https://github.com/autheo-os/autheo-MCP">autheo-MCP repository</a>. This site does not sign, anchor or settle anything.</p>')
-page("layer1.html", "Layer 1 — Autheo Stack", "Autheo Layer 1: the intended proof and settlement rail, with off-chain documents and anchored digests, and which Foundation projects touch it.", "core", l + pager("layer1.html", CORE), CORE)
+page("layer1.html", "Layer 1 — Autheo Stack", "Autheo Layer 1: the intended proof and settlement rail, with off-chain documents and anchored digests, which projects touch it, and the post-quantum work under way.", "core", l + pager("layer1.html", CORE), CORE)
 
 # ----- mcp
 mc = pagehead([("index.html", "Home"), ("core.html", "Core stack"), (None, "MCP server")], "03 · INTERFACE", "Tools for agents. Read-only.",
@@ -395,15 +421,14 @@ page("mcp.html", "MCP server — Autheo Stack", "The Autheo MCP server: 44 read-
 
 # ----- foundation overview
 f = pagehead([("index.html", "Home"), (None, "Autheo Foundation")], "STACK 02 · AUTHEO FOUNDATION", "The ring of projects built around the core.",
-    "Autheo Transportation leads it: book the slot, mark the goods, prove the handoff. Associated projects extend the same idea to agents, tokenized assets and chain security. None of them is part of the platform itself.",
-    [("warn", "Prototypes and plans"), ("", "Three transport projects"), ("", "Three associated projects")], [("debook.html", "Start with debook", True), ("boundaries.html", "What is real", False)])
-f += sec("01 / AUTHEO TRANSPORTATION", "Book it, mark it,<br><span>prove the handoff.</span>", "Three projects that follow a load from reservation to receipt. Each is designed to anchor proofs on Layer 1; that link is not asserted live.",
-    '<div class="grid g3">'
-    + card("debook", "PUBLIC REPO · v0.2", "debook", "High-load booking service with on-chain proofs of ownership. Go, PostgreSQL, Redis, Kafka and an outbox workflow.", "debook.html", "debook")
+    "Autheo Transportation leads it: mark the goods, prove the handoff. Associated projects extend the same idea to agents, tokenized assets and chain security. None of them is part of the platform itself.",
+    [("warn", "Prototypes and plans"), ("", "Two transport projects"), ("", "Three associated projects")], [("trust-it.html", "Start with trust-it", True), ("boundaries.html", "What is real", False)])
+f += sec("01 / AUTHEO TRANSPORTATION", "Mark it, then<br><span>prove the handoff.</span>", "Two projects that follow a load from label to receipt. Booking the slot is <a href=\"debook.html\">debook</a>, in the core stack. Each is designed to anchor proofs on Layer 1; that link is not asserted live.",
+    '<div class="grid g2">'
     + card("trust", "PUBLIC REPO", "trust-it", "High-load traceability and marking service: public product cards, append-only history, on-chain verification.", "trust-it.html", "trust-it")
     + card("asset", "PRIVATE REPO · DEMO SITE", "AssetTrack", "Shipment and custody workspace: handoffs, receipts, signed node readings and dock booking.", "assettrack.html", "AssetTrack") + "</div>")
 f += sec("02 / A SINGLE LOAD", "What would move<br><span>through the Foundation?</span>", "A brokered reefer load makes it concrete without pretending a demo generated real-world proof.",
-    pipe([("Reserve", "A dock or delivery window is booked once, with an idempotency key. debook's pattern; ownership can be checked on-chain."),
+    pipe([("Reserve", "A dock or delivery window is booked once, with an idempotency key. This is debook's pattern, from the core stack."),
           ("Mark &amp; trace", "A product card with a QR code and an append-only logistics history. trust-it's pattern."),
           ("Record custody", "AssetTrack models tender, pickup bill and seal, transit and a receiver-signed proof of delivery. Exceptions pause the clean path."),
           ("Verify, then settle", "Validated digests can be anchored on Layer 1; payment follows only authorised conditions. The public pilot does neither.", True)]), alt=True)
@@ -414,21 +439,20 @@ f += sec("03 / ASSOCIATED", "Related, but<br><span>not transport.</span>", "Auth
     + card("bot", "EARLY PREVIEW", "Chain security bot", "A contract scanner and chain-invariant monitor for Cosmos and EVM chains.", "associated.html#chain-security", "Chain security bot") + "</div>")
 f += sec("04 / HOW IT USES THE CORE", "Which core pieces<br><span>does each use?</span>", "",
     table("Foundation projects against the core stack", ["Project", "Layer 0 · DevHub", "Layer 1", "MCP"], [
-        ('<a href="debook.html">debook</a>', "Static demo front end deployed separately", "BookingProof contract", "—"),
         ('<a href="trust-it.html">trust-it</a>', "Static front end only; the API needs a container host", "TrustItRegistry (v2), testnet config", "—"),
         ('<a href="assettrack.html">AssetTrack</a>', "Own Next.js host", "Optional digest anchor; read-only booking check", "—"),
         ('<a href="agents.html">Agent environment</a>', "Planned Dev Portal / L0 integration", "Identity contracts (its Phase A)", "Public trust summary is read by MCP"),
         ('<a href="rwa.html">RWA stack</a>', "—", "DvP settlement (planned)", "Read-only order tools (planned)")]), alt=True)
-page("foundation.html", "Autheo Foundation — Autheo Stack", "The Autheo Foundation: Autheo Transportation (debook, trust-it, AssetTrack) and associated projects built around the Autheo core stack.", "foundation", f + pager("foundation.html", FOUND), FOUND)
+page("foundation.html", "Autheo Foundation — Autheo Stack", "The Autheo Foundation: Autheo Transportation (trust-it, AssetTrack) and associated projects built around the Autheo core stack.", "foundation", f + pager("foundation.html", FOUND), FOUND)
 
 # ----- debook
-db = pagehead([("index.html", "Home"), ("foundation.html", "Foundation"), (None, "debook")], "AUTHEO TRANSPORTATION · BOOKING", "Book a slot once. Ownership proof is the goal.",
+db = pagehead([("index.html", "Home"), ("core.html", "Core stack"), (None, "debook")], "04 · BUSINESS APP · BOOKING", "Book a slot once. Ownership proof is the goal.",
     "debook is a booking service design for time slots: list what is free, reserve one, check the owner. Its README plans asynchronous processing and ownership proof on the Autheo blockchain; the current API only offers health and readiness checks.",
     [("ok", "Public repo"), ("", "v0.2"), ("warn", "Early: read the status note")],
     [("https://github.com/SolutionsAsService/debook", "SolutionsAsService/debook", True), ("https://debook-nu.vercel.app", "Open the demo", False)])
 db += sec("AT A GLANCE", "What it is.", "", facts([("Repository", '<a href="https://github.com/SolutionsAsService/debook">SolutionsAsService/debook</a>'),
     ("Stack", "Go, PostgreSQL, Redis, Kafka, ClickHouse"), ("Observability", "Prometheus, OpenTelemetry, Jaeger"), ("Front end", "React Load Lab"),
-    ("On-chain", "Solidity BookingProof contract on Autheo"), ("Checked", ASOF)]))
+    ("On-chain", "Solidity BookingProof contract on Autheo"), ("Checked", NEW)]))
 db += sec("HOW A BOOKING FLOWS", "Reserve, record,<br><span>then prove.</span>", "Each booking commits in one transaction, then an outbox carries it to the workers.",
     pipe([("Get slots", "Clients list available time slots for a resource and region."),
           ("Book", "One transaction: idempotency check, slot version, reserve, booking, stored request."),
@@ -437,7 +461,45 @@ db += sec("HOW A BOOKING FLOWS", "Reserve, record,<br><span>then prove.</span>",
 db += sec("WHO IT IS FOR", "Limited slots,<br><span>unlimited demand.</span>", "",
     '<ul class="ticks"><li><strong>Transport and logistics:</strong> delivery windows, loading bays and EV charging slots.</li><li><strong>Healthcare:</strong> appointments, tests and procedures.</li><li><strong>Hospitality and rentals:</strong> rooms, equipment, vehicles.</li><li><strong>Events:</strong> timed tickets, tours, venues, traffic spikes when sales open.</li></ul>')
 db += sec("STATUS", "What is real today.", "", '<div class="callout"><strong>Read the repository for current scope.</strong> The v0.2 README says the API serves health and readiness checks and is not yet connected to the storage services; the Docker environment, a React Load Lab for 1 to 1,000 sessions per second, migrations and a slot seeder are in place. Treat the booking flow above as the design.</div>', alt=True)
-page("debook.html", "debook — Autheo Foundation", "debook: a high-load booking service with on-chain proofs of ownership, built with Go, PostgreSQL, Redis and Kafka.", "foundation", db + pager("debook.html", FOUND), FOUND)
+page("debook.html", "debook — Autheo Stack", "debook: a high-load booking service with on-chain proofs of ownership, built with Go, PostgreSQL, Redis and Kafka.", "core", db + pager("debook.html", CORE), CORE)
+
+# ----- close desk
+cd = pagehead([("index.html", "Home"), ("core.html", "Core stack"), (None, "Close Desk")], "04 · BUSINESS APP · CLOSING", "Find the mismatch before the deal closes.",
+    "Close Desk reconciles an apartment equity raise. It compares what investors signed, what money cleared and what the sponsor approved, explains every difference, and exports a reviewed ownership register for the administrator.",
+    [("ok", "Public repo"), ("", "Free tier, no account"), ("warn", "Not the legal register")], [("https://github.com/Lpierzina/Autheo-Close-Desk", "Lpierzina/Autheo-Close-Desk", True)])
+cd += sec("AT A GLANCE", "What it is.", "", facts([("Repository", '<a href="https://github.com/Lpierzina/Autheo-Close-Desk">Lpierzina/Autheo-Close-Desk</a>'),
+    ("Input", "Three CSV files: subscriptions, funding, approved allocations"), ("Output", "Reviewed ownership register and an exceptions list, as CSV"),
+    ("Where data goes", "Records are processed in your browser"), ("Limits", "4 MB, 20,000 rows and 60 columns per file"), ("Checked", NEW)]))
+cd += sec("HOW IT WORKS", "Three files in,<br><span>one register out.</span>", "Signed, cleared and approved amounts stay three separate numbers all the way through.",
+    pipe([("Add the files", "Signed subscriptions, bank or escrow funding, and approved allocations. Columns are mapped and checked first."),
+          ("Review matches", "Records match on subscription IDs or a linked reference, never on names or amounts."),
+          ("Resolve exceptions", "A blocking exception needs corrected evidence. Writing a note does not clear it."),
+          ("Export", "Confirm the reviewed snapshot, then download the register for the administrator.")]), alt=True)
+cd += sec("PLANS", "What each tier has.", "From the repository's README.",
+    table("Close Desk tiers", ["Tier", "What is in it", "Status"], [
+        ("Free", "One workspace in memory, a sample deal, reconciliation, allocation review and CSV exports. No account", "Described as available"),
+        ("Professional, $99 a month", "Up to 10 active deals in an encrypted browser vault, encrypted backups, branded PDFs and tokenization readiness checks", "Described as available; needs the account service"),
+        ("Business, Enterprise, tokenization services", "Custom work with Autheo", "Coming soon")]))
+cd += sec("BOUNDARIES", "What it does not do.", "", '<div class="callout"><strong>It never moves money, issues units or starts a refund.</strong> Its output is not the official legal register, and cleared amounts are as recorded, not independently confirmed. Tokenization readiness is a checklist, not a token.</div>', alt=True)
+page("close-desk.html", "Close Desk — Autheo Stack", "Close Desk reconciles an equity raise before closing: subscriptions, funding and approved allocations compared in the browser, with a reviewed register export.", "core", cd + pager("close-desk.html", CORE), CORE)
+
+# ----- theo id
+ti = pagehead([("index.html", "Home"), ("core.html", "Core stack"), (None, "Theo ID")], "02b · IDENTITY", "Who signed this, and was their key valid then?",
+    "Theo ID is a registry, built as a module of the Autheo chain, of which keys belong to an identity and when each one was valid. The full history is signed and kept in order, so anyone can check an old signature later.",
+    [("warn", "Private repository"), ("warn", "Test networks only"), ("", "Not audited")])
+ti += sec("AT A GLANCE", "What it is.", "", facts([("Repository", "PQCtheoID (private)"), ("Signatures", "ML-DSA-65 and ML-DSA-87 only (NIST FIPS 204)"),
+    ("Name format", "did:theo:&lt;network&gt;:&lt;hash of the first record&gt;"), ("Checked by", "Two separate implementations and a shared set of test files"), ("Checked", NEW)]))
+ti += sec("HOW IT WORKS", "One identity,<br><span>keys that can change.</span>", "The identity's name never changes when its keys do.",
+    pipe([("Create", "The first signed record makes the identity. Its name is a hash of that record."),
+          ("Add and retire keys", "Control keys change the record. Signing keys only sign things outside it."),
+          ("Look back", "Ask whether a key was valid at a given block. Old answers do not change when a key is retired later."),
+          ("Check it yourself", "A client library checks each answer against the chain, so it does not have to trust the node it asks.", True)]), alt=True)
+ti += sec("THREE SAFEGUARDS", "When things<br><span>go wrong.</span>", "",
+    '<div class="grid g3">' + card("id", "RECOVERY", "A stolen key", "A recovery key, kept offline, removes the thief's keys and puts in a new one. It has to be added beforehand.")
+    + card("l1", "MOVING", "A new chain", "Identities keep working when the registry moves to a chain with a new ID.")
+    + card("agent", "ACCOUNTS", "A linked account", "A chain account can be tied to an identity, and only if both agree.") + "</div>")
+ti += sec("BOUNDARIES", "What is not claimed.", "", '<div class="callout"><strong>It is not on the live network.</strong> It runs on test networks, and nobody outside the project has reviewed its security. It proves which key signed; it does not prove who a person is.</div>', alt=True)
+page("theo-id.html", "Theo ID — Autheo Stack", "Theo ID: a registry of post-quantum signing keys on the Autheo chain, with a signed history that shows whether a key was valid at a given moment.", "core", ti + pager("theo-id.html", CORE), CORE)
 
 # ----- trust-it
 t = pagehead([("index.html", "Home"), ("foundation.html", "Foundation"), (None, "trust-it")], "AUTHEO TRANSPORTATION · TRACEABILITY", "Scan the goods. A trustable history is the goal.",
@@ -552,14 +614,16 @@ page("roadmap.html", "Roadmap — Autheo Stack", "A staged roadmap where every s
 
 # ----- boundaries
 bd = pagehead([("index.html", "Home"), (None, "What is real")], "IMPLEMENTATION BOUNDARY", "A map of the direction. Not a claim of completion.",
-    "This site illustrates how independently developed Autheo projects can fit together. This page says, project by project, what exists and what is not claimed.", [("", f"Checked {ASOF}")])
+    "This site illustrates how independently developed Autheo projects can fit together. This page says, project by project, what exists and what is not claimed.", [("", f"Checked {ASOF}"), ("", f"debook, Close Desk, Layer 1, Theo ID: {NEW}")])
 bd += sec("PROJECT BY PROJECT", "Where each one<br><span>stands.</span>", "",
     table("Status and limits", ["Project", "Stack", "What exists", "Not claimed"], [
         ('<a href="devhub.html">Layer 0 · DevHub</a>', "Core", "Public Rust repository (Open BSL)", "A running network, public nodes or paid capacity"),
         ('<a href="marketplace.html">Marketplace</a>', "Core", "Private development build; provider preview", "Verified node bindings, live listings, paid capacity"),
-        ('<a href="layer1.html">Layer 1</a>', "Core", "Integration vision; testnet configuration in Foundation repos", "That any integration is live; this site signs or settles nothing"),
+        ('<a href="layer1.html">Layer 1</a>', "Core", "Integration vision; testnet configuration in project repos; a post-quantum version on test networks", "That any integration or the post-quantum version is live; this site signs or settles nothing"),
         ('<a href="mcp.html">MCP server</a>', "Core", "Public read-only prototype, 44 tools", "A connection to a live service; custody or purchase authority"),
-        ('<a href="debook.html">debook</a>', "Foundation", "Public repo v0.2: environment, Load Lab, contract", "A full booking pipeline in production"),
+        ('<a href="theo-id.html">Theo ID</a>', "Core", "Private repo; module, client library and test files; local test networks", "A live registry, an outside review, or proof of who a person is"),
+        ('<a href="close-desk.html">Close Desk</a>', "Core", "Public repo: browser reconciliation, CSV exports, free tier", "A legal register; moving money or issuing units"),
+        ('<a href="debook.html">debook</a>', "Core", "Public repo v0.2: environment, Load Lab, contract", "A full booking pipeline in production"),
         ('<a href="trust-it.html">trust-it</a>', "Foundation", "Public repo: API, front end, registry contract", "A hosted API; the static front end shows it unreachable"),
         ('<a href="assettrack.html">AssetTrack</a>', "Foundation", "Private repo; public demo; optional anchor", "Registered DIDs, real telemetry, chain evidence or payment from the demo"),
         ('<a href="agents.html">Agent environment</a>', "Associated", "Public local reference v0.5", "A production DID registry, live wallet or live authority"),
