@@ -62,3 +62,16 @@ Tools per job: render and measure = browser pane; panel = subagents; graph, task
 3. Re-verify the roadmap and dependency map facts against the owner.
 4. Seat Mace (inclusion) and Greenberg; convene one quiet WHOLE round.
 5. Run `scripts/import_log.py` if the dada repo is available.
+
+---
+
+# Update 2026-12-24 (Extend, bounded: no critic panel was convened)
+
+Brief, in the owner's words: move debook and Close Desk back under Autheo, and add Theo ID along with them.
+
+- **M7 KEEP-THE-RULE: core stack grows from four pieces to seven.** debook moves from Autheo Transportation to the core stack; Close Desk and Theo ID get their own pages. Autheo Transportation keeps trust-it and AssetTrack. Nothing was deleted, and `debook.html` keeps its address.
+- **M8 KEEP-THE-RULE: the landing figure still shows every piece.** Core rows can hold two half slabs, so seven pieces fit where four were. On phones the small number labels were dropped to keep the figure on the first screen.
+- **Claims.** Theo ID and the post-quantum work are named as in development, on test networks and not audited. How they work stays out of this public repository (owner's instruction). Close Desk facts come from its README.
+- **Measured** at 1280 x 800, 375 x 812 and 390 x 844: the whole figure is above the fold, no page scrolls sideways, no label overflows its slab, every internal link resolves.
+- **Added** `fluid.json`, which was missing.
+- **Not done:** no panel round, no `og:image`, statuses of the pages that did not change were not checked again.
